@@ -2,14 +2,15 @@
 # Python / FastAPI (api/)
 # ========================
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *.pyo
-*.pyd
-*.so
 
 venv/
 .venv/
 env/
+api/venv/
+api/.venv/
 .env
 
 *.egg-info/
@@ -24,7 +25,10 @@ alembic/versions/*.pyc
 # Next.js / Node (web/)
 # ========================
 node_modules/
+**/node_modules/
+web/node_modules/
 .next/
+web/.next/
 out/
 .cache/
 
@@ -35,7 +39,6 @@ out/
 *.pyd
 *.so
 *.dylib
-*.win32-x64-msvc.node
 
 npm-debug.log*
 yarn-debug.log*
