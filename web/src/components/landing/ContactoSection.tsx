@@ -5,7 +5,7 @@ import api from "@/lib/axios";
 
 export default function ContactoSection() {
   const [form, setForm] = useState({ Nombre: "", Email: "", Mensaje: "" });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" >("idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,49 +20,86 @@ export default function ContactoSection() {
   };
 
   return (
-    <section id="contacto" className="bg-stone-900 py-24 px-4">
+    <section id="contacto" className="bg-[#5c4a3a] py-24 px-6">
       <div className="max-w-xl mx-auto text-center">
-        <p className="text-amber-400 uppercase tracking-widest text-sm mb-3 font-medium">Escríbenos</p>
-        <h2 className="text-4xl font-bold text-stone-50 mb-4">¿Quieres saber más?</h2>
-        <p className="text-stone-400 mb-10">Déjanos tus datos y un barista se pondrá en contacto contigo.</p>
+        <p className="text-[#b79b8c] uppercase tracking-[0.25em] text-xs mb-3 font-semibold">
+          Escríbenos
+        </p>
+        <h2 className="text-4xl font-semibold text-[#fdfaf5] mb-4 tracking-tight">
+          ¿Quieres saber más?
+        </h2>
+        <p className="text-[#fdfaf5]/80 mb-12 font-light">
+          Déjanos tus datos y un barista se pondrá en contacto contigo.
+        </p>
 
         {status === "success" ? (
-          <div className="bg-stone-800 rounded-2xl p-10 border border-green-500/30">
-            <p className="text-green-400 text-2xl mb-2">¡Mensaje recibido!</p>
-            <p className="text-stone-400">Nos pondremos en contacto contigo muy pronto.</p>
-            <button onClick={() => setStatus("idle")} className="mt-6 px-6 py-2 bg-amber-500 text-stone-950 rounded-full font-semibold hover:bg-amber-400 transition">
+          <div className="bg-[#fdfaf5] rounded-xl p-10 shadow-xl shadow-black/20">
+            <p className="text-[#2a3c2a] text-2xl font-medium mb-2">¡Mensaje recibido!</p>
+            <p className="text-[#5c4a3a] font-light">Nos pondremos en contacto contigo muy pronto.</p>
+            <button 
+              onClick={() => setStatus("idle")} 
+              className="mt-6 px-6 py-2.5 bg-[#8c5a3c] text-[#fdfaf5] rounded-md font-semibold hover:bg-[#7a4e34] transition-colors duration-300 text-sm tracking-wide shadow-sm"
+            >
               Enviar otro
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bg-stone-800 rounded-2xl p-8 flex flex-col gap-4 text-left border border-stone-700">
+          <form 
+            onSubmit={handleSubmit} 
+            className="bg-[#fdfaf5] rounded-xl p-8 flex flex-col gap-5 text-left shadow-xl shadow-black/20 border border-[#3a2a1a]/10"
+          >
             <div>
-              <label className="text-stone-400 text-sm mb-1 block">Nombre</label>
-              <input type="text" required value={form.Nombre}
+              <label className="text-[#3a2a1a] text-xs uppercase tracking-wider font-medium mb-1.5 block">
+                Nombre
+              </label>
+              <input 
+                type="text" 
+                required 
+                value={form.Nombre}
                 onChange={e => setForm({ ...form, Nombre: e.target.value })}
-                className="w-full bg-stone-900 border border-stone-600 rounded-lg px-4 py-3 text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500"
+                className="w-full bg-transparent border border-[#3a2a1a]/20 rounded-md px-4 py-3 text-[#3a2a1a] placeholder-[#3a2a1a]/40 focus:outline-none focus:border-[#8c5a3c] transition-colors text-sm"
                 placeholder="Tu nombre completo"
               />
             </div>
+            
             <div>
-              <label className="text-stone-400 text-sm mb-1 block">Correo</label>
-              <input type="email" required value={form.Email}
+              <label className="text-[#3a2a1a] text-xs uppercase tracking-wider font-medium mb-1.5 block">
+                Correo
+              </label>
+              <input 
+                type="email" 
+                required 
+                value={form.Email}
                 onChange={e => setForm({ ...form, Email: e.target.value })}
-                className="w-full bg-stone-900 border border-stone-600 rounded-lg px-4 py-3 text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500"
+                className="w-full bg-transparent border border-[#3a2a1a]/20 rounded-md px-4 py-3 text-[#3a2a1a] placeholder-[#3a2a1a]/40 focus:outline-none focus:border-[#8c5a3c] transition-colors text-sm"
                 placeholder="tu@correo.com"
               />
             </div>
+            
             <div>
-              <label className="text-stone-400 text-sm mb-1 block">Mensaje</label>
-              <textarea required rows={4} value={form.Mensaje}
+              <label className="text-[#3a2a1a] text-xs uppercase tracking-wider font-medium mb-1.5 block">
+                Mensaje
+              </label>
+              <textarea 
+                required 
+                rows={4} 
+                value={form.Mensaje}
                 onChange={e => setForm({ ...form, Mensaje: e.target.value })}
-                className="w-full bg-stone-900 border border-stone-600 rounded-lg px-4 py-3 text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500 resize-none"
+                className="w-full bg-transparent border border-[#3a2a1a]/20 rounded-md px-4 py-3 text-[#3a2a1a] placeholder-[#3a2a1a]/40 focus:outline-none focus:border-[#8c5a3c] transition-colors text-sm resize-none"
                 placeholder="¿En qué podemos ayudarte?"
               />
             </div>
-            {status === "error" && <p className="text-red-400 text-sm">Error al enviar. Por favor intenta de nuevo.</p>}
-            <button type="submit" disabled={status === "loading"}
-              className="px-6 py-3 bg-amber-500 text-stone-950 rounded-lg font-semibold hover:bg-amber-400 transition disabled:opacity-50 text-center"
+            
+            {status === "error" && (
+              <p className="text-red-700 text-xs font-medium">
+                Error al enviar. Por favor intenta de nuevo.
+              </p>
+            )}
+            
+            <button 
+              type="submit" 
+              disabled={status === "loading"}
+              className="px-6 py-3.5 bg-[#8c5a3c] text-[#fdfaf5] rounded-md font-semibold hover:bg-[#7a4e34] transition-all disabled:opacity-50 text-center tracking-wide text-sm mt-2 shadow-sm"
             >
               {status === "loading" ? "Enviando..." : "Enviar mensaje"}
             </button>

@@ -4,6 +4,7 @@ import About from "@/components/landing/About";
 import Menu from "@/components/landing/Menu";
 import ContactoSection from "@/components/landing/ContactoSection";
 import Footer from "@/components/landing/Footer";
+import Newsletter from "@/components/landing/Newsletter";
 
 export default function LandingPage() {
   return (
@@ -14,6 +15,7 @@ export default function LandingPage() {
         <About />
         <Menu />
         <ContactoSection />
+        <Newsletter />
       </main>
       <Footer />
     </>
