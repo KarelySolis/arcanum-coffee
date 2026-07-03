@@ -28,6 +28,14 @@ node_modules/
 out/
 .cache/
 
+# Binarios nativos compilados (plataforma-especificos, Railway los genera en Linux)
+*.node
+*.exe
+*.dll
+*.pyd
+*.so
+*.dylib
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
