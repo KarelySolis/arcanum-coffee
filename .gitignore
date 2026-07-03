@@ -35,6 +35,7 @@ out/
 *.pyd
 *.so
 *.dylib
+*.win32-x64-msvc.node
 
 npm-debug.log*
 yarn-debug.log*
