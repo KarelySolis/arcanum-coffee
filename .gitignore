@@ -1,41 +1,68 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ========================
+# Python / FastAPI (api/)
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+venv/
+.venv/
+env/
+.env
 
-# testing
-/coverage
+*.egg-info/
+dist/
+build/
+.eggs/
 
-# next.js
-/.next/
-/out/
+# Alembic
+alembic/versions/*.pyc
 
-# production
-/build
+# ========================
+# Next.js / Node (web/)
+# ========================
+node_modules/
+.next/
+out/
+.cache/
 
-# misc
-.DS_Store
-*.pem
-
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ========================
+# Variables de entorno
+# ========================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
 
-# vercel
-.vercel
+# ========================
+# IDEs y editores
+# ========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ========================
+# Sistema operativo
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Logs y temporales
+# ========================
+*.log
+*.tmp
+*.bak
+*.swp
