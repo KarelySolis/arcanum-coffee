@@ -1,12 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import api from "@/lib/axios";
+import LoginModal from "./LoginModal";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [form, setForm] = useState({ Nombre: "", Email: "", Mensaje: "" });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("login") === "true") {
+        setLoginOpen(true);
+        // Limpiar el parámetro de la URL
+        const newUrl = window.location.pathname;
+        window.history.replaceState({}, "", newUrl);
+      }
+    }
+  }, []);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">( "idle" );
 
   const scrollTo = (id: string) => {
@@ -38,6 +52,7 @@ export default function Header() {
             <button onClick={() => scrollTo("hero")} className="hover:text-[#fdfaf5] transition-colors">Inicio</button>
             <button onClick={() => scrollTo("about")} className="hover:text-[#fdfaf5] transition-colors">Nosotros</button>
             <button onClick={() => scrollTo("menu")} className="hover:text-[#fdfaf5] transition-colors">Menú</button>
+            <button onClick={() => setLoginOpen(true)} className="hover:text-[#fdfaf5] transition-colors">Admin</button>
             <button
               onClick={() => setFormOpen(true)}
               className="px-5 py-2.5 bg-[#fdfaf5] text-[#8c5a3c] rounded-md font-semibold hover:bg-[#fdfaf5]/90 transition-all duration-300 shadow-sm"
@@ -60,6 +75,7 @@ export default function Header() {
             <button onClick={() => scrollTo("hero")} className="text-left hover:text-[#fdfaf5]">Inicio</button>
             <button onClick={() => scrollTo("about")} className="text-left hover:text-[#fdfaf5]">Nosotros</button>
             <button onClick={() => scrollTo("menu")} className="text-left hover:text-[#fdfaf5]">Menú</button>
+            <button onClick={() => { setLoginOpen(true); setMenuOpen(false); }} className="text-left hover:text-[#fdfaf5]">Admin</button>
             <button
               onClick={() => { setFormOpen(true); setMenuOpen(false); }}
               className="text-left text-[#fdfaf5] font-semibold"
@@ -124,6 +140,7 @@ export default function Header() {
           </div>
         </div>
       )}
+      <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
     </>
   );
 }

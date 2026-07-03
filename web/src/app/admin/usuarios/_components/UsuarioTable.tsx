@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Usuario, UsuarioCreate, PaginatedMeta } from "@/types";
 import Pagination from "@/components/Pagination";
@@ -22,6 +22,12 @@ export default function UsuarioTable({ initialData, initialMeta }: Props) {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Usuario | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [userRole, setUserRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    setUserRole(user.TipoUsuario || null);
+  }, []);
 
   const fetchPage = async (p: number) => {
     setLoading(true);
@@ -78,14 +84,14 @@ export default function UsuarioTable({ initialData, initialMeta }: Props) {
               <th className="px-4 py-3 text-left">ID</th>
               <th className="px-4 py-3 text-left">NombreUsuario</th>
               <th className="px-4 py-3 text-left">Tipo</th>
-              <th className="px-4 py-3 text-left">Acciones</th>
+              {userRole !== "Cajero" && <th className="px-4 py-3 text-left">Acciones</th>}
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={4} className="px-4 py-8 text-center text-stone-500">Cargando...</td></tr>
+              <tr><td colSpan={userRole === "Cajero" ? 3 : 4} className="px-4 py-8 text-center text-stone-500">Cargando...</td></tr>
             ) : data.length === 0 ? (
-              <tr><td colSpan={4} className="px-4 py-8 text-center text-stone-500">Sin registros</td></tr>
+              <tr><td colSpan={userRole === "Cajero" ? 3 : 4} className="px-4 py-8 text-center text-stone-500">Sin registros</td></tr>
             ) : data.map(u => (
               <tr key={u.UsuarioId} className="border-b border-stone-800 hover:bg-stone-800/50 transition">
                 <td className="px-4 py-3 text-stone-400">{u.UsuarioId}</td>
@@ -93,12 +99,14 @@ export default function UsuarioTable({ initialData, initialMeta }: Props) {
                 <td className="px-4 py-3">
                   <span className={`px-2 py-0.5 rounded text-xs font-medium ${badgeColor(u.TipoUsuario)}`}>{u.TipoUsuario}</span>
                 </td>
-                <td className="px-4 py-3">
-                  <div className="flex gap-2">
-                    <button onClick={() => { setEditing(u); setFormOpen(true); }} className="px-3 py-1 bg-stone-700 text-stone-200 rounded hover:bg-stone-600 transition text-xs">Editar</button>
-                    <button onClick={() => setDeleteId(u.UsuarioId)} className="px-3 py-1 bg-red-600/20 text-red-400 rounded hover:bg-red-600/40 transition text-xs">Eliminar</button>
-                  </div>
-                </td>
+                {userRole !== "Cajero" && (
+                  <td className="px-4 py-3">
+                    <div className="flex gap-2">
+                      <button onClick={() => { setEditing(u); setFormOpen(true); }} className="px-3 py-1 bg-stone-700 text-stone-200 rounded hover:bg-stone-600 transition text-xs">Editar</button>
+                      <button onClick={() => setDeleteId(u.UsuarioId)} className="px-3 py-1 bg-red-600/20 text-red-400 rounded hover:bg-red-600/40 transition text-xs">Eliminar</button>
+                    </div>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

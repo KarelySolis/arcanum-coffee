@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.infrastructure.database import get_db
 from src.infrastructure.repositories import UsuarioRepositoryImpl
 from src.application.services import UsuarioService
-from src.application.dtos import UsuarioCreateDTO, UsuarioUpdateDTO, UsuarioPatchDTO
+from src.application.dtos import UsuarioCreateDTO, UsuarioUpdateDTO, UsuarioPatchDTO, UsuarioLoginDTO
 from src.presentation.responses import success_response, paginated_response, error_response
 from src.domain.exceptions import NotFoundError, ConflictError
 
@@ -77,3 +77,12 @@ async def delete_usuario(id: int, service: UsuarioService = Depends(get_service)
         await service.delete(id)
     except NotFoundError as e:
         return error_response("NOT_FOUND", str(e), status.HTTP_404_NOT_FOUND)
+
+
+@router.post("/login")
+async def login(dto: UsuarioLoginDTO, service: UsuarioService = Depends(get_service)):
+    user = await service.authenticate(dto.NombreUsuario, dto.Contrasena)
+    if not user:
+        return error_response("UNAUTHORIZED", "Usuario o contraseña incorrectos", status.HTTP_401_UNAUTHORIZED)
+    return success_response(user, "Inicio de sesión exitoso")
+

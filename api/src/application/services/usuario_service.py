@@ -1,4 +1,4 @@
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 import bcrypt
 from src.domain.entities import Usuario
 from src.domain.repositories import IUsuarioRepository
@@ -13,6 +13,15 @@ def _hash(password: str) -> str:
 class UsuarioService:
     def __init__(self, repo: IUsuarioRepository):
         self._repo = repo
+
+    async def authenticate(self, username: str, password: str) -> Optional[UsuarioResponseDTO]:
+        usuario = await self._repo.get_by_username(username)
+        if not usuario:
+            return None
+        if bcrypt.checkpw(password.encode(), usuario.Contrasena.encode()):
+            return UsuarioResponseDTO.model_validate(usuario.__dict__)
+        return None
+
 
     async def get_all(self, page: int, page_size: int, order_by: str, order: str) -> Tuple[List[UsuarioResponseDTO], int]:
         usuarios, total = await self._repo.get_all(page, page_size, order_by, order)

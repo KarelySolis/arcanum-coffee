@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Newsletter, NewsletterCreate, PaginatedMeta } from "@/types";
 import Pagination from "@/components/Pagination";
@@ -21,6 +21,12 @@ export default function NewsletterTable({ initialData, initialMeta }: Props) {
   const [loading, setLoading] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [userRole, setUserRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    setUserRole(user.TipoUsuario || null);
+  }, []);
 
   const fetchPage = async (p: number) => {
     setLoading(true);
@@ -66,21 +72,23 @@ export default function NewsletterTable({ initialData, initialMeta }: Props) {
             <tr className="border-b border-stone-800 text-stone-400">
               <th className="px-4 py-3 text-left">ID</th>
               <th className="px-4 py-3 text-left">Email</th>
-              <th className="px-4 py-3 text-left">Acciones</th>
+              {userRole !== "Cajero" && <th className="px-4 py-3 text-left">Acciones</th>}
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={3} className="px-4 py-8 text-center text-stone-500">Cargando...</td></tr>
+              <tr><td colSpan={userRole === "Cajero" ? 2 : 3} className="px-4 py-8 text-center text-stone-500">Cargando...</td></tr>
             ) : data.length === 0 ? (
-              <tr><td colSpan={3} className="px-4 py-8 text-center text-stone-500">Sin registros</td></tr>
+              <tr><td colSpan={userRole === "Cajero" ? 2 : 3} className="px-4 py-8 text-center text-stone-500">Sin registros</td></tr>
             ) : data.map(n => (
               <tr key={n.NewsletterId} className="border-b border-stone-800 hover:bg-stone-800/50 transition">
                 <td className="px-4 py-3 text-stone-400">{n.NewsletterId}</td>
                 <td className="px-4 py-3 text-stone-100">{n.Email}</td>
-                <td className="px-4 py-3">
-                  <button onClick={() => setDeleteId(n.NewsletterId)} className="px-3 py-1 bg-red-600/20 text-red-400 rounded hover:bg-red-600/40 transition text-xs">Eliminar</button>
-                </td>
+                {userRole !== "Cajero" && (
+                  <td className="px-4 py-3">
+                    <button onClick={() => setDeleteId(n.NewsletterId)} className="px-3 py-1 bg-red-600/20 text-red-400 rounded hover:bg-red-600/40 transition text-xs">Eliminar</button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
